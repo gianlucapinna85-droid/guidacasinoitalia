@@ -23,3 +23,9 @@
 - [x] Non includere dati o configurazioni di Pronostici Vincenti
 - [x] Rialzare il pulsante su mobile per evitare sovrapposizioni
 - [x] Creare una pagina informativa dedicata e collegarla nel sito
+
+## Collegamenti a ragnatela
+- [x] Collegare tutte le pagine pubbliche con percorsi stabili e suggerimenti pertinenti
+- [x] Verificare collegamenti vuoti, destinazioni e ancore senza cancellare URL esistenti
+- [x] Controllare mappa, metadati e navigazione su computer e telefono
+- [ ] Pubblicare e verificare la versione online — richiede pubblicazione

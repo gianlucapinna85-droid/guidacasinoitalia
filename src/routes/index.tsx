@@ -611,12 +611,15 @@ function HomePage() {
     <PageShell>
       <Hero />
       <GameBanners />
-      <CasinoComparator
-        sectionId="tutti-i-casino"
-        eyebrow="Tutti i casinò"
-        title="Lista completa dei casinò ADM"
-        subtitle="Elenco integrale dei concessionari con licenza italiana presenti nel nostro database, con filtri e ordinamento."
-      />
+      <div id="operatori" className="scroll-mt-24">
+        <span id="comparatore" className="block scroll-mt-24" />
+        <CasinoComparator
+          sectionId="tutti-i-casino"
+          eyebrow="Tutti i casinò"
+          title="Lista completa dei casinò ADM"
+          subtitle="Elenco integrale dei concessionari con licenza italiana presenti nel nostro database, con filtri e ordinamento."
+        />
+      </div>
       <TrustStrip />
       <KeywordOverviewSection />
       <HomeBlocksSection />

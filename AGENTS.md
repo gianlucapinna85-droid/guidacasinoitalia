@@ -12,3 +12,5 @@
 - Slot imagery is referenced through the shared slot registry using asset pointers, so every listing and detail page uses the same game artwork.
 - Store slot artwork as byte-preserving source files through asset pointers and document exact source URLs, dimensions, and provenance limitations; this preserves native image detail without presenting upscaling as quality.
 - Keep game-category artwork and destinations in a shared catalog, separate from authentic slot artwork; homepage category navigation uses compact links while artwork and articles remain on dedicated pages.
+- Derive the shared bidirectional page network from the canonical sitemap registry, and render it in PageShell; this guarantees incoming links without adding aliases or noindex pages.
+- Select related guides from the current pathname using topic relevance and stable neighbors; this prevents self-links and gives every registered guide editorial incoming links.
