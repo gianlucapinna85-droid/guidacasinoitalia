@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ExternalLink, RotateCw, ShieldCheck } from "lucide-react";
+import { ExternalLink, RotateCw, ShieldCheck, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { FortuneWheelArt } from "@/components/fortune-wheel-art";
 import { useConsent } from "@/hooks/use-consent";
 import { BONUS_LAST_CHECK } from "@/data/bonuses";
@@ -77,6 +77,10 @@ export function FortuneWheel() {
         </Button>
       </DialogTrigger>
       <DialogContent className="fortune-dialog fortune-surface" onCloseAutoFocus={(event) => { if (!document.querySelector('.fortune-launcher')) event.preventDefault(); }}>
+        <DialogClose asChild>
+          <Button variant="ghost" size="icon" className="fortune-close" aria-label="Chiudi la ruota"><X /></Button>
+        </DialogClose>
+        <div className="fortune-dialog-body">
         <header className="fortune-heading">
           <p className="fortune-kicker">GuidaCasinò Italia · +18</p>
           <DialogTitle className="fortune-title">Ruota della fortuna</DialogTitle>
@@ -122,6 +126,7 @@ export function FortuneWheel() {
           <p><ShieldCheck className="h-3.5 w-3.5 shrink-0" /> Selezione informativa: nessun premio o bonus viene assegnato dalla ruota.</p>
           <p>Link affiliati. Importi e accesso soggetti ai termini del casinò. +18 · Il gioco può causare dipendenza. 800 558822.</p>
         </footer>
+        </div>
       </DialogContent>
     </Dialog>
   );

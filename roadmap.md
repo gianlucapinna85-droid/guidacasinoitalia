@@ -17,7 +17,7 @@
 - [x] Correggere gli URL relativi non validi nei breadcrumb strutturati
 - [ ] Verificare la versione pubblicata e reinviare la sitemap a Google — in attesa della pubblicazione delle nuove guide
 
-## Widget Impulz
+## Widget Impulz (sostituito dalla ruota vintage)
 - [x] Integrare esclusivamente il token publisher di Guida Casino Italia
 - [x] Caricare il widget una sola volta, in italiano e sul lato destro
 - [x] Non includere dati o configurazioni di Pronostici Vincenti
@@ -31,7 +31,7 @@
 - [ ] Pubblicare e verificare la versione online — richiede pubblicazione
 
 ## Ruota vintage
-- [ ] Rimuovere il widget esterno AffilROI senza modificare i link affiliati
-- [ ] Creare ruota animata con preferenze e condizioni reali delle offerte
-- [ ] Aggiornare la pagina informativa conservando il suo indirizzo
-- [ ] Verificare rotazione, risultato e chiusura su telefono e computer
+- [x] Rimuovere il widget esterno AffilROI senza modificare i link affiliati
+- [x] Creare ruota animata con preferenze e condizioni reali delle offerte
+- [x] Aggiornare la pagina informativa conservando il suo indirizzo
+- [x] Verificare rotazione, risultato e chiusura su telefono e computer
