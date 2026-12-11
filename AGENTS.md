@@ -14,3 +14,4 @@
 - Keep game-category artwork and destinations in a shared catalog, separate from authentic slot artwork; homepage category navigation uses compact links while artwork and articles remain on dedicated pages.
 - Derive the shared bidirectional page network from the canonical sitemap registry, and render it in PageShell; this guarantees incoming links without adding aliases or noindex pages.
 - Select related guides from the current pathname using topic relevance and stable neighbors; this prevents self-links and gives every registered guide editorial incoming links.
+- Keep the fortune wheel client-local, explicitly opened and based on the shared operator/bonus registries; its pointer must match the selected record, and it must never issue rewards or load the retired external widget.

@@ -29,3 +29,9 @@
 - [x] Verificare collegamenti vuoti, destinazioni e ancore senza cancellare URL esistenti
 - [x] Controllare mappa, metadati e navigazione su computer e telefono
 - [ ] Pubblicare e verificare la versione online — richiede pubblicazione
+
+## Ruota vintage
+- [ ] Rimuovere il widget esterno AffilROI senza modificare i link affiliati
+- [ ] Creare ruota animata con preferenze e condizioni reali delle offerte
+- [ ] Aggiornare la pagina informativa conservando il suo indirizzo
+- [ ] Verificare rotazione, risultato e chiusura su telefono e computer

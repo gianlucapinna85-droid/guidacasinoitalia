@@ -23,7 +23,7 @@ const mainPages = [
   { to: "/bonus", label: "Bonus casinò" },
   { to: "/slot-piu-giocate", label: "Slot più giocate" },
   { to: "/pagamenti", label: "Metodi di pagamento" },
-  { to: "/assistente-guida-casino", label: "Assistente GuidaCasinò" },
+  { to: "/assistente-guida-casino", label: "Ruota della fortuna" },
   { to: "/autore/gianluca-pinna", label: "Autore: Gianluca Pinna" },
   { to: "/note-legali", label: "Note legali" },
   { to: "/privacy", label: "Privacy e cookie" },

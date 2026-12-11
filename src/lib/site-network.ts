@@ -15,7 +15,7 @@ const labels = new Map<string, string>([
   ["/slot-piu-giocate", "Slot più giocate"], ["/pagamenti", "Metodi di pagamento"],
   ["/blog", "Articoli del blog"], ["/news", "Notizie sui casinò"],
   ["/autore/gianluca-pinna", "Gianluca Pinna: autore"],
-  ["/assistente-guida-casino", "Assistente GuidaCasinò"],
+  ["/assistente-guida-casino", "Ruota della fortuna"],
   ["/note-legali", "Note legali"], ["/privacy", "Privacy e cookie"],
   ...guides.map((g): [string, string] => [g.path, g.title]),
   ...operators.map((o): [string, string] => [`/operatori/${o.slug}`, `Recensione ${o.name}`]),

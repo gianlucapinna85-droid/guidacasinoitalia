@@ -128,6 +128,16 @@
   --gradient-gold: linear-gradient(135deg, #E9CB6B 0%, #C79A2E 100%);
   --shadow-elegant: 0 12px 32px -18px rgba(6, 18, 36, 0.45);
   --shadow-gold: 0 10px 28px -14px rgba(212, 168, 47, 0.35);
+  --wheel-paper: oklch(0.97 0.018 88);
+  --wheel-ink: oklch(0.29 0.045 25);
+  --wheel-red: oklch(0.39 0.12 23);
+  --wheel-green: oklch(0.38 0.055 172);
+  --wheel-brass: oklch(0.74 0.115 84);
+  --wheel-brass-light: oklch(0.9 0.075 89);
+  --wheel-brass-dark: oklch(0.5 0.095 78);
+  --wheel-muted: oklch(0.49 0.035 48);
+  --wheel-metal: linear-gradient(135deg, var(--wheel-brass-light), var(--wheel-brass-dark) 40%, var(--wheel-brass) 65%, var(--wheel-brass-light));
+  --wheel-shadow: 0 10px 25px color-mix(in oklab, var(--wheel-ink) 24%, transparent);
 }
 
 .dark {
@@ -311,4 +321,97 @@
   --accent: #2A5183;
   --gold: #D4A82F;
   color: var(--foreground);
+}
+
+/* Engraved brass, lacquer and paper: the wheel has its own semantic palette. */
+.fortune-surface {
+  --background: var(--wheel-paper);
+  --foreground: var(--wheel-ink);
+  --primary: var(--wheel-red);
+  --primary-foreground: var(--wheel-paper);
+  --muted-foreground: var(--wheel-muted);
+  --border: var(--wheel-brass);
+  --input: var(--wheel-brass);
+  --accent: var(--wheel-brass-light);
+  --accent-foreground: var(--wheel-ink);
+  --ring: var(--wheel-brass-dark);
+  color: var(--wheel-ink);
+}
+.fortune-launcher {
+  position: fixed;
+  right: 18px;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  z-index: 45;
+  width: 66px;
+  height: 66px;
+  padding: 2px;
+  border: 2px solid var(--wheel-brass-light);
+  border-radius: 50%;
+  background: var(--wheel-metal);
+  box-shadow: var(--wheel-shadow);
+  transition: transform 180ms ease;
+}
+.fortune-launcher:hover { transform: rotate(12deg) scale(1.05); background: var(--wheel-metal); }
+.fortune-launcher svg { width: 100%; height: 100%; }
+.fortune-dialog {
+  width: min(540px, calc(100vw - 24px));
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  gap: 12px;
+  padding: 25px 24px 20px;
+  border: 3px solid var(--wheel-brass);
+  border-radius: 8px;
+  background: var(--wheel-paper);
+  box-shadow: var(--wheel-shadow), inset 0 0 0 5px var(--wheel-paper), inset 0 0 0 6px var(--wheel-brass);
+}
+.fortune-heading { text-align: center; padding: 0 10px; }
+.fortune-kicker { font-size: 10px; line-height: 1.4; text-transform: uppercase; color: var(--wheel-muted); }
+.fortune-title { margin-top: 5px; font-family: var(--font-serif); font-size: 34px; line-height: 1.15; letter-spacing: 0; font-weight: 400; color: var(--wheel-red); }
+.fortune-description { margin-top: 7px; font-size: 12px; line-height: 1.5; color: var(--wheel-muted); }
+.fortune-preferences { display: flex; justify-content: center; gap: 8px; }
+.fortune-preferences button { background: transparent; box-shadow: none; border-radius: 4px; }
+.fortune-preferences button[aria-pressed="true"] { background: var(--wheel-green); color: var(--wheel-paper); border-color: var(--wheel-green); }
+.fortune-wheel-stage { width: min(300px, 42dvh, 68vw); aspect-ratio: 1; margin: 0 auto; }
+.fortune-wheel-art { width: 100%; height: 100%; position: relative; aspect-ratio: 1; filter: drop-shadow(0 5px 4px color-mix(in oklab, var(--wheel-ink) 16%, transparent)); }
+.fortune-wheel-art svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fortune-wheel-disc { transform-origin: center; }
+.fortune-wheel-disc.is-spinning { transition: transform 4.2s cubic-bezier(.14,.66,.12,1); }
+.fortune-outer-rim { fill: var(--wheel-brass-dark); stroke: var(--wheel-brass-light); stroke-width: 3; }
+.fortune-inner-rim { fill: var(--wheel-brass); stroke: var(--wheel-ink); stroke-width: 1; }
+.fortune-rivet { fill: var(--wheel-brass-light); stroke: var(--wheel-brass-dark); stroke-width: 1; }
+.fortune-sector { stroke: var(--wheel-brass); stroke-width: 1.5; }
+.fortune-sector-0 { fill: var(--wheel-red); }
+.fortune-sector-1 { fill: var(--wheel-paper); }
+.fortune-sector-2 { fill: var(--wheel-green); }
+.fortune-sector-label { font-family: var(--font-serif); font-size: 15px; fill: var(--wheel-paper); }
+.fortune-sector-1 + .fortune-sector-label { fill: var(--wheel-ink); }
+.fortune-sector-star { fill: var(--wheel-brass); }
+.fortune-hub-outer { fill: var(--wheel-brass); stroke: var(--wheel-brass-light); stroke-width: 2; }
+.fortune-hub-inner { fill: var(--wheel-red); stroke: var(--wheel-brass-dark); stroke-width: 2; }
+.fortune-hub-star { fill: var(--wheel-brass-light); }
+.fortune-pointer { fill: var(--wheel-brass-light); stroke: var(--wheel-brass-dark); stroke-width: 2; }
+.fortune-spin { min-height: 42px; width: min(260px, 100%); justify-self: center; border-radius: 4px; font-weight: 700; }
+.fortune-result { border-top: 1px solid var(--wheel-brass); padding-top: 15px; text-align: center; animation: gc-fade-up 250ms ease both; }
+.fortune-result-heading { display: flex; gap: 12px; align-items: center; justify-content: center; }
+.fortune-result-logo { width: 92px; height: 36px; object-fit: contain; }
+.fortune-result-amount { margin-top: 10px; font-family: var(--font-serif); font-size: 24px; line-height: 1.2; color: var(--wheel-red); }
+.fortune-result-condition { margin-top: 7px; font-size: 12px; line-height: 1.6; }
+.fortune-result-note { margin-top: 6px; font-size: 10px; line-height: 1.5; color: var(--wheel-muted); }
+.fortune-official-link { margin-top: 12px; width: min(280px, 100%); border-radius: 4px; background: var(--wheel-green); color: var(--wheel-paper); }
+.fortune-official-link:hover { background: var(--wheel-green); filter: brightness(1.1); }
+.fortune-review-link { display: block; margin-top: 9px; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
+.fortune-disclaimer { margin-top: 2px; padding-top: 10px; border-top: 1px solid var(--wheel-brass); font-size: 10px; color: var(--wheel-muted); }
+.fortune-disclaimer p { line-height: 1.5; }
+.fortune-disclaimer p:first-child { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 4px; }
+@media (min-width: 768px) { .fortune-launcher { bottom: 30px; right: 28px; } }
+@media (max-width: 400px) {
+  .fortune-dialog { padding: 24px 16px 16px; gap: 10px; }
+  .fortune-title { font-size: 27px; }
+  .fortune-launcher { width: 60px; height: 60px; right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fortune-wheel-disc.is-spinning { transition-duration: 100ms; }
+  .fortune-launcher { transition: none; }
+  .fortune-result { animation: none; }
+  .fortune-spin .animate-spin { animation: none; }
 }
