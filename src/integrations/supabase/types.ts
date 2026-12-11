@@ -24,6 +24,7 @@ export type Database = {
           status: string
           verified_at: string
         }
+        ComputedFields: never
         Insert: {
           deposit?: string | null
           no_deposit?: string | null
@@ -59,6 +60,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           badge_label?: string
           body_text?: string
@@ -96,6 +98,7 @@ export type Database = {
           id: string
           operator_slug: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: string
@@ -118,6 +121,7 @@ export type Database = {
           id: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           consent_at?: string
           created_at?: string
@@ -142,6 +146,7 @@ export type Database = {
           label: string | null
           path: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: string
@@ -165,6 +170,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
