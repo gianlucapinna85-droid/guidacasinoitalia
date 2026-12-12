@@ -235,7 +235,7 @@ export function InternalCtaLinks() {
   );
 }
 
-export function GuideArticle({ cfg, children }: { cfg: GuideConfig; children?: ReactNode }) {
+export function GuideArticle({ cfg, children, summary }: { cfg: GuideConfig; children?: ReactNode; summary?: ReactNode }) {
   return (
     <PageShell>
       <article className="mx-auto max-w-4xl px-2.5 md:px-6 py-12 md:py-16">
@@ -255,6 +255,8 @@ export function GuideArticle({ cfg, children }: { cfg: GuideConfig; children?: R
           <AuthorByline className="mt-4" />
           {gameCatalog.find((game) => game.path === cfg.path) ? <img src={gameCatalog.find((game) => game.path === cfg.path)?.image} alt={`Illustrazione editoriale: ${cfg.breadcrumb}`} width={1200} height={640} className="mt-6 aspect-[15/8] w-full rounded-lg object-cover" decoding="async" /> : null}
         </header>
+
+        {summary}
 
         <PageOfferStrip placement="article" />
 

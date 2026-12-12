@@ -7,6 +7,31 @@ import {
   InternalCtaLinks,
   type GuideConfig,
 } from "@/components/guide-article";
+import { operators } from "@/lib/operators";
+import { BONUS_LAST_CHECK, getOperatorBonus } from "@/data/bonuses";
+import { fiftyEuroNoDeposit, noDepositRows } from "@/lib/no-deposit-summary";
+
+const NO_DEPOSIT_ROWS = noDepositRows(operators, getOperatorBonus);
+const FIFTY_EURO = fiftyEuroNoDeposit(NO_DEPOSIT_ROWS);
+
+function ShortAnswer() {
+  return (
+    <section id="risposta-breve" className="mt-8 rounded-xl border border-gold/40 bg-card p-5">
+      <h2 className="font-serif text-xl">Risposta breve</h2>
+      <p className="mt-3 leading-relaxed text-foreground/90">
+        {FIFTY_EURO.length > 0
+          ? `Sì, ma non ovunque: alla rilevazione del ${BONUS_LAST_CHECK}, su ${NO_DEPOSIT_ROWS.length} operatori ADM seguiti, ${FIFTY_EURO.length === 1 ? "uno dichiara" : `${FIFTY_EURO.length} dichiarano`} un bonus senza deposito di 50 euro in denaro (${FIFTY_EURO.join(", ")}).`
+          : `Alla rilevazione del ${BONUS_LAST_CHECK}, nessuno dei ${NO_DEPOSIT_ROWS.length} operatori ADM seguiti dichiara un bonus senza deposito di 50 euro in denaro.`}{" "}
+        Gli altri dichiarano importi diversi, giri gratis oppure massimali "fino a". In nessun caso la somma è
+        prelevabile subito: va prima giocata secondo i requisiti indicati nei Termini e Condizioni.
+      </p>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Gli importi sono dati dichiarati dagli operatori e possono cambiare: l'elenco completo è nella{" "}
+        <a href="#importi" className="text-gold hover:underline">tabella degli importi dichiarati</a>.
+      </p>
+    </section>
+  );
+}
 
 const CFG: GuideConfig = {
   path: "/bonus-50-euro-senza-deposito",
@@ -85,7 +110,19 @@ const CFG: GuideConfig = {
 export const Route = createFileRoute("/bonus-50-euro-senza-deposito")({
   head: () => guideHeadWithWebPage(CFG),
   component: () => (
-    <GuideArticle cfg={CFG}>
+    <GuideArticle cfg={CFG} summary={<ShortAnswer />}>
+      <div id="importi" className="scroll-mt-24">
+        <SeoTable
+          caption={`Bonus senza deposito dichiarati dagli operatori ADM (rilevazione del ${BONUS_LAST_CHECK})`}
+          headers={["Operatore", "Importo dichiarato", "Condizione dichiarata", "Fonte"]}
+          rows={NO_DEPOSIT_ROWS.map((r) => [r.name, r.amount, r.condition, r.source])}
+        />
+        <p className="mt-3 text-xs text-muted-foreground">
+          "Sito ufficiale" indica un importo letto sulla pagina promozionale dell'operatore; "Fonte di settore" un
+          importo ripreso da testate o comparatori, da verificare sul sito dell'operatore prima di aderire. Gli
+          importi "fino a" sono massimali, non somme garantite.
+        </p>
+      </div>
       <SeoTable
         caption="Cosa cambia il valore reale di un bonus senza deposito"
         headers={["Voce dei termini", "Cosa indica", "Perché incide"]}

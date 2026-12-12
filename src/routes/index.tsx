@@ -60,8 +60,8 @@ const FAQS = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Casinò Online ADM 2026: 15 Operatori Legali e Bonus Verificati" },
-      { name: "description", content: "Confronta i casinò online legali in Italia: bonus senza deposito verificati, prelievi, SPID e concessione ADM di ogni operatore. Dati controllati ogni settimana. Solo +18." },
+      { title: "Casinò online ADM: guida indipendente agli operatori legali" },
+      { name: "description", content: "Guida informativa indipendente ai casinò online legali in Italia: concessione ADM, prelievi, registrazione con SPID e strumenti di gioco responsabile. Solo +18." },
 
       { name: "keywords", content: "migliori casino online adm, bonus casino senza deposito, casino online sicuri italia, slot online affidabili, guide casino online, recensioni casino adm, bonus benvenuto casino 2026, casino adm, casino aams, bonus senza deposito, bonus senza deposito immediato, casino online sicuri, casino online italiani, migliori casino online 2026, concessione adm, gioco legale italia, casino con spid, come verificare licenza adm, casino legali italia elenco, quali sono i casino con concessione adm" },
       { name: "robots", content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" },
@@ -72,17 +72,17 @@ export const Route = createFileRoute("/")({
       { name: "geo.region", content: "IT" },
       
       { name: "author", content: "GuidaCasinò.IT" },
-      { property: "og:title", content: "Casinò Online ADM 2026: 15 Operatori Legali e Bonus Verificati" },
+      { property: "og:title", content: "Casinò online ADM: guida indipendente agli operatori legali" },
       ...socialImageMeta(),
-      { property: "og:description", content: "Confronta i casinò online legali in Italia: bonus senza deposito verificati, prelievi, SPID e concessione ADM di ogni operatore. Dati controllati ogni settimana. Solo +18." },
+      { property: "og:description", content: "Guida informativa indipendente ai casinò online legali in Italia: concessione ADM, prelievi, registrazione con SPID e strumenti di gioco responsabile. Solo +18." },
 
       { property: "og:url", content: "https://www.guidacasino-italia.it/" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "it_IT" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:url", content: "https://www.guidacasino-italia.it/" },
-      { name: "twitter:title", content: "Casinò Online ADM 2026: 15 Operatori Legali e Bonus Verificati" },
-      { name: "twitter:description", content: "Confronta i casinò online legali in Italia: bonus senza deposito verificati, prelievi, SPID e concessione ADM di ogni operatore. Dati controllati ogni settimana. Solo +18." },
+      { name: "twitter:title", content: "Casinò online ADM: guida indipendente agli operatori legali" },
+      { name: "twitter:description", content: "Guida informativa indipendente ai casinò online legali in Italia: concessione ADM, prelievi, registrazione con SPID e strumenti di gioco responsabile. Solo +18." },
 
 
     ],
@@ -126,35 +126,12 @@ export const Route = createFileRoute("/")({
       },
       {
         type: "application/ld+json",
-        children: JSON.stringify(
-          sortedOperators.slice(0, 10).map((op, i) => ({
-            "@context": "https://schema.org",
-            "@type": "Review",
-            itemReviewed: {
-              "@type": "Organization",
-              name: op.name,
-              url: op.officialUrl,
-              identifier: op.concessionN,
-            },
-            author: { "@type": "Organization", name: "Guida Casino Italia" },
-            reviewBody: `Scheda informativa del concessionario ${op.name} (${op.concessionN}): RTP medio dichiarato ${op.rtpAverage}, attivo dal ${op.founded}, oltre ${op.games} titoli disponibili. Contenuto redatto a fini esclusivamente informativi sulla base di fonti pubbliche.`,
-            reviewRating: {
-              "@type": "Rating",
-              ratingValue: (5 - i * 0.1).toFixed(1),
-              bestRating: "5",
-              worstRating: "1",
-            },
-          }))
-        ),
-      },
-      {
-        type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebPage",
           "@id": "https://www.guidacasino-italia.it/#webpage",
           url: "https://www.guidacasino-italia.it/",
-          name: "Guida Casino Italia 2026 | Migliori Casinò ADM e Bonus Senza Deposito",
+          name: "Casinò online ADM: guida indipendente agli operatori legali",
           inLanguage: "it-IT",
           isFamilyFriendly: false,
           dateModified: new Date().toISOString().slice(0, 10),
